@@ -1,0 +1,83 @@
+@tailwind base; @tailwind components; @tailwind utilities;
+html, body, #root { height: 100%; width: 100%; margin: 0; padding: 0; }
+body { background: #050710; }
+/* SENTINEL THEME BACKDROP (dark navy + teal/violet bloom) */
+.app-bg {
+  background:
+    radial-gradient(1200px circle at 18% 12%, rgba(33,230,255,0.14), transparent 55%),
+    radial-gradient(900px circle at 82% 28%, rgba(181,76,255,0.11), transparent 60%),
+    radial-gradient(760px circle at 50% 92%, rgba(214,168,74,0.08), transparent 62%),
+    linear-gradient(180deg, #050710 0%, #03040a 55%, #020308 100%);
+  position: relative;
+}
+.app-bg::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  background-image:
+    linear-gradient(rgba(33,230,255,0.06) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(33,230,255,0.06) 1px, transparent 1px);
+  background-size: 84px 84px;
+  opacity: 0.10;
+  mix-blend-mode: screen;
+}
+.app-bg::after {
+  content: "";
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  background:
+    radial-gradient(circle at 20% 20%, rgba(255,255,255,0.04), transparent 35%),
+    radial-gradient(circle at 80% 40%, rgba(255,255,255,0.03), transparent 38%),
+    radial-gradient(circle at 55% 85%, rgba(255,255,255,0.03), transparent 40%);
+  opacity: 0.08;
+}
+
+::-webkit-scrollbar { width: 4px; }
+::-webkit-scrollbar-track { @apply bg-transparent; }
+::-webkit-scrollbar-thumb { @apply bg-omega-cyan/40; }
+.glass-panel { @apply bg-omega-panel/85 backdrop-blur-xl border border-omega-cyan/15 shadow-hologram relative overflow-hidden; }
+.glass-card { @apply bg-black/55 backdrop-blur-xl border border-white/10 shadow-lg relative overflow-hidden; }
+.perspective-1000 { perspective: 1000px; }
+.transform-style-3d { transform-style: preserve-3d; }
+.backface-hidden { backface-visibility: hidden; }
+.rotate-y-180 { transform: rotateY(180deg); }
+.card-face { @apply absolute inset-0 w-full h-full backface-hidden rounded-xl border border-white/10; }
+.leaflet-container { width: 100%; height: 100%; background: transparent; filter: contrast(1.1) saturate(1.1); }
+.leaflet-popup-content-wrapper { @apply bg-omega-bg/90 border border-omega-cyan/60 text-white font-mono rounded-none; }
+.leaflet-popup-tip { @apply bg-omega-cyan; }
+@keyframes alert-bounce { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-5px); } }
+.alert-icon { animation: alert-bounce 1.5s infinite ease-in-out; }
+.text-glow { text-shadow: 0 0 14px rgba(33,230,255,0.28); }
+
+/* Responsive grid utilities */
+@media (max-width: 768px) {
+  .glass-card { @apply p-2; }
+  .text-2xl { @apply text-xl; }
+}
+
+/* Better scrolling */
+.overflow-auto {
+  scrollbar-width: thin;
+  scrollbar-color: rgba(33, 230, 255, 0.3) transparent;
+}
+
+/* Hover effects */
+.hover-glow {
+  transition: all 0.3s ease;
+}
+
+.hover-glow:hover {
+  box-shadow: 0 0 20px rgba(33, 230, 255, 0.15);
+}
+
+/* Compact tables */
+.compact-table {
+  font-size: 0.8rem;
+}
+
+.compact-table th,
+.compact-table td {
+  @apply px-2 py-1;
+}

@@ -1,0 +1,16 @@
+{
+  "name": "rkh-threat-intelligence",
+  "version": "48.1.0",
+  "scripts": { "dev": "vite", "build": "vite build" },
+  "dependencies": {
+    "react": "^18.2.0", "react-dom": "^18.2.0",
+    "lucide-react": "^0.330.0", "recharts": "^2.12.0",
+    "framer-motion": "^11.0.0", "clsx": "^2.1.0", "tailwind-merge": "^2.2.1",
+    "leaflet": "^1.9.4", "react-leaflet": "^4.2.1",
+    "react-window": "^1.8.10"
+  },
+  "devDependencies": {
+    "@vitejs/plugin-react": "^4.2.0", "vite": "^5.1.0",
+    "tailwindcss": "^3.4.1", "autoprefixer": "10.4.17", "postcss": "^8.4.35"
+  }
+}

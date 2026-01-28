@@ -1,0 +1,15 @@
+export default async (request, context) => {
+  const url = "https://www.cisa.gov/sites/default/files/feeds/known_exploited_vulnerabilities.json";
+  
+  try {
+    const response = await fetch(url);
+    const data = await response.json();
+
+    return new Response(JSON.stringify(data), {
+      status: 200,
+      headers: { "Content-Type": "application/json" }
+    });
+  } catch (error) {
+    return new Response(JSON.stringify({ error: "Failed to fetch CISA data" }), { status: 500 });
+  }
+};
